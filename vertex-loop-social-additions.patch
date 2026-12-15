@@ -1,0 +1,141 @@
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index e4ca997..87745eb 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -7,7 +7,7 @@ import GoogleAnalytics from '@/components/analytics/GoogleAnalytics'
+ 
+ export const metadata: Metadata = {
+   title: {
+-    default: 'Vertex Loop Pvt Ltd | Software, Marketing & Education',
++    default: 'Vertex Loop Pvt Ltd | AI SaaS & Software Training Academy in Chennai',
+     template: '%s | Vertex Loop Pvt Ltd',
+   },
+   description:
+@@ -47,9 +47,9 @@ export const metadata: Metadata = {
+     canonical: './',
+   },
+   openGraph: {
+-    title: 'Vertex Loop Pvt Ltd | Software, Marketing & Education',
++    title: 'Vertex Loop Pvt Ltd | AI SaaS & Software Training Academy in Chennai',
+     description:
+-      'Vertex Loop Pvt Ltd develops software products, provides digital marketing services, and delivers practical technology education through CrackLeap.',
++      'Chennai-based AI SaaS company and software training academy. CrackLeap: Agentic AI + AWS/DevOps training for Tamil Nadu engineering colleges.',
+     url: siteConfig.url,
+     siteName: siteConfig.name,
+     locale: 'en_IN',
+@@ -70,6 +70,7 @@ export const metadata: Metadata = {
+     description:
+       'Vertex Loop Pvt Ltd develops software products, provides digital marketing services, and delivers practical technology education through CrackLeap.',
+     creator: '@vertex_loop',
++    site: '@vertex_loop',
+     images: [siteConfig.ogImage],
+   },
+   robots: {
+@@ -111,7 +112,9 @@ const organizationSchema = {
+   url: siteConfig.url,
+   logo: siteConfig.logo,
+   image: siteConfig.ogImage,
++  slogan: 'Connecting the Peaks of Technology with Continuous Innovation',
+   description: siteConfig.fullDescription,
++  foundingDate: '2026-08-25',
+   email: siteConfig.email,
+   telephone: siteConfig.telephone,
+   address: {
+@@ -129,16 +132,20 @@ const organizationSchema = {
+   },
+   contactPoint: {
+     '@type': 'ContactPoint',
+-    telephone: siteConfig.telephone,
+-    contactType: 'Customer Service & Business Inquiries',
++    telephone: '+91-94457-70160',
++    contactType: 'sales',
+     email: siteConfig.email,
+     areaServed: ['Worldwide', 'India'],
+     availableLanguage: ['English', 'Tamil'],
+   },
+   sameAs: [
+-    siteConfig.links.twitter,
+-    siteConfig.links.linkedin,
+-    siteConfig.links.github,
++    'https://www.linkedin.com/company/vertex-loop',
++    'https://www.linkedin.com/company/crack-leap',
++    'https://x.com/vertex_loop',
++    'https://www.instagram.com/vertex_loop',
++    'https://www.instagram.com/crackleapacademy',
++    'https://github.com/vertexloopindia',
++    'https://crackleap.vertexloop.in',
+   ],
+   knowsAbout: [
+     'Computer Software',
+diff --git a/src/components/layout/Footer.tsx b/src/components/layout/Footer.tsx
+index 589b43f..ba51fe1 100644
+--- a/src/components/layout/Footer.tsx
++++ b/src/components/layout/Footer.tsx
+@@ -55,6 +55,67 @@ export default function Footer() {
+           </div>
+         </div>
+ 
++        {/* Social links */}
++        <nav
++          aria-label="Social media"
++          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-6 text-xs md:text-sm font-normal text-[#4b5563]"
++        >
++          <a
++            href="https://www.linkedin.com/company/vertex-loop"
++            target="_blank"
++            rel="me noopener"
++            aria-label="Vertex Loop on LinkedIn"
++            className="hover:text-[#111827] transition-colors"
++          >
++            LinkedIn
++          </a>
++          <a
++            href="https://www.linkedin.com/company/crack-leap"
++            target="_blank"
++            rel="me noopener"
++            aria-label="CrackLeap on LinkedIn"
++            className="hover:text-[#111827] transition-colors"
++          >
++            LinkedIn — CrackLeap
++          </a>
++          <a
++            href="https://x.com/vertex_loop"
++            target="_blank"
++            rel="me noopener"
++            aria-label="Vertex Loop on X"
++            className="hover:text-[#111827] transition-colors"
++          >
++            X
++          </a>
++          <a
++            href="https://www.instagram.com/vertex_loop"
++            target="_blank"
++            rel="me noopener"
++            aria-label="Vertex Loop on Instagram"
++            className="hover:text-[#111827] transition-colors"
++          >
++            Instagram
++          </a>
++          <a
++            href="https://www.instagram.com/crackleapacademy"
++            target="_blank"
++            rel="me noopener"
++            aria-label="CrackLeap on Instagram"
++            className="hover:text-[#111827] transition-colors"
++          >
++            Instagram — CrackLeap
++          </a>
++          <a
++            href="https://github.com/vertexloopindia"
++            target="_blank"
++            rel="me noopener"
++            aria-label="Vertex Loop on GitHub"
++            className="hover:text-[#111827] transition-colors"
++          >
++            GitHub
++          </a>
++        </nav>
++
+         {/* Bottom subtle note */}
+         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#9ca3af] gap-3">
+           <p>VERTEX LOOP PVT LTD — Technology, Growth & Learning</p>

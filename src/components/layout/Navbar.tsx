@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Menu, X, ArrowRight } from 'lucide-react'
+import LaunchBanner from '@/components/layout/LaunchBanner'
 
 const NAV_ITEMS = [
   { label: 'Software', href: '/software' },
@@ -38,14 +39,16 @@ export default function Navbar() {
   }, [mobileMenuOpen])
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-[#1a2333]/8 py-3.5'
-          : 'bg-white border-b border-[#1a2333]/8 py-4'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50">
+      <LaunchBanner />
+      <div
+        className={`relative transition-all duration-300 ${
+          isScrolled
+            ? 'bg-white/95 backdrop-blur-md shadow-[0_1px_3px_rgba(0,0,0,0.05)] border-b border-[#1a2333]/8 py-3'
+            : 'bg-white border-b border-[#1a2333]/8 py-3.5 sm:py-4'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
         {/* Logo */}
         <Link
           href="/"
@@ -108,33 +111,34 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu Dropdown */}
-      {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[65px] bg-white border-b border-[#1a2333]/8 shadow-xl px-6 py-6 transition-all animate-in fade-in slide-in-from-top-2">
-          <nav className="flex flex-col gap-4">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-base font-medium text-[#1f2937] hover:text-[#2563eb] py-2 border-b border-gray-100"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <div className="pt-2">
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#181e28] text-white text-sm font-medium tracking-wide"
-              >
-                <span>Start a conversation</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </nav>
-        </div>
-      )}
+        {/* Mobile Menu Dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden absolute inset-x-0 top-full bg-white border-b border-[#1a2333]/8 shadow-xl px-6 py-6 transition-all animate-in fade-in slide-in-from-top-2">
+            <nav className="flex flex-col gap-4">
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-base font-medium text-[#1f2937] hover:text-[#2563eb] py-2 border-b border-gray-100"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <div className="pt-2">
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#181e28] text-white text-sm font-medium tracking-wide"
+                >
+                  <span>Start a conversation</span>
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            </nav>
+          </div>
+        )}
+      </div>
     </header>
   )
 }

@@ -55,6 +55,67 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Social links */}
+        <nav
+          aria-label="Social media"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-6 text-xs md:text-sm font-normal text-[#4b5563]"
+        >
+          <a
+            href="https://www.linkedin.com/company/vertex-loop"
+            target="_blank"
+            rel="me noopener"
+            aria-label="Vertex Loop on LinkedIn"
+            className="hover:text-[#111827] transition-colors"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://www.linkedin.com/company/crack-leap"
+            target="_blank"
+            rel="me noopener"
+            aria-label="CrackLeap on LinkedIn"
+            className="hover:text-[#111827] transition-colors"
+          >
+            LinkedIn — CrackLeap
+          </a>
+          <a
+            href="https://x.com/vertex_loop"
+            target="_blank"
+            rel="me noopener"
+            aria-label="Vertex Loop on X"
+            className="hover:text-[#111827] transition-colors"
+          >
+            X
+          </a>
+          <a
+            href="https://www.instagram.com/vertex_loop"
+            target="_blank"
+            rel="me noopener"
+            aria-label="Vertex Loop on Instagram"
+            className="hover:text-[#111827] transition-colors"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://www.instagram.com/crackleapacademy"
+            target="_blank"
+            rel="me noopener"
+            aria-label="CrackLeap on Instagram"
+            className="hover:text-[#111827] transition-colors"
+          >
+            Instagram — CrackLeap
+          </a>
+          <a
+            href="https://github.com/vertexloopindia"
+            target="_blank"
+            rel="me noopener"
+            aria-label="Vertex Loop on GitHub"
+            className="hover:text-[#111827] transition-colors"
+          >
+            GitHub
+          </a>
+        </nav>
+
         {/* Bottom subtle note */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#9ca3af] gap-3">
           <p>VERTEX LOOP PVT LTD — Technology, Growth & Learning</p>

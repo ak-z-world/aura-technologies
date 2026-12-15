@@ -17,6 +17,17 @@ export const siteConfig = {
   // Registered in Chennai, India in September 2026 (confirm exact date in VERIFY.md).
   foundingDate: '2026-09',
   academyUrl: 'https://crackleap.vertexloop.in',
+  scriptenUrl: 'https://scripten.vertexloop.in',
+  scriptenLaunch: {
+    badge: 'PRODUCT LAUNCH',
+    dateLabel: '25th Dec 2026',
+    tickerItems: [
+      'Scripten launching on 25th Dec 2026 — Stay tuned, Creators!',
+      'Create compelling content, attract the right audience & turn it into real business enquiries with AI',
+      'Built by Vertex Loop Pvt Ltd',
+    ],
+    ctaLabel: 'Explore Scripten',
+  },
   ogImage: `${rawUrl}/og-image.png`,
   logo: `${rawUrl}/logo.png`,
   email: 'hello@vertexloop.in',
@@ -35,7 +46,7 @@ export const siteConfig = {
     longitude: 80.1548,
   },
   links: {
-    twitter: 'https://x.com/LoopVertex99532',
+    twitter: 'https://x.com/vertex_loop',
     github: 'https://github.com/vertexloop',
     linkedin: 'https://www.linkedin.com/company/vertex-loop',
   },

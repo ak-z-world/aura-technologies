@@ -38,7 +38,7 @@ graph TD
   "logo": "https://vertexloop.in/logo.png",
   "description": "Vertex Loop is a next-generation technology ecosystem operating across custom AI development, software engineering, cloud architecture, proprietary business software, and technology education.",
   "sameAs": [
-    "https://x.com/LoopVertex99532",
+    "https://x.com/vertex_loop",
     "https://www.linkedin.com/company/vertex-loop",
     "https://github.com/auratech"
   ],
