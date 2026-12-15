@@ -6,7 +6,6 @@ import {
   ArrowRight,
   BarChart3,
   Home,
-  PlayCircle,
   Rocket,
   Target,
   User,
