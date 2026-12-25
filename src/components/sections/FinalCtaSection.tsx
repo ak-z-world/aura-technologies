@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { ChristmasCtaLine } from '@/components/festive/ChristmasDecor'
 
 export default function FinalCtaSection() {
   return (
@@ -26,6 +27,9 @@ export default function FinalCtaSection() {
               <p className="text-sm md:text-base text-[#4b5563] font-light leading-relaxed max-w-lg mb-8">
                 Talk to Vertex Loop about software, digital marketing, education, or technology initiatives.
               </p>
+
+              {/* Christmas line (season only, auto-hides) */}
+              <ChristmasCtaLine />
 
               {/* CTA Button */}
               <Link

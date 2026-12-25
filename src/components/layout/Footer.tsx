@@ -1,11 +1,16 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { FooterLights, ChristmasFooterNote } from '@/components/festive/ChristmasDecor'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-[#faf9f5] border-t border-[#1a2333]/8 py-12 md:py-16 text-[#374151]">
+    <footer className="relative bg-[#faf9f5] border-t border-[#1a2333]/8 py-12 md:py-16 text-[#374151]">
+      {/* Christmas light string along the footer top (season only) */}
+      <div className="absolute top-0 left-0 right-0">
+        <FooterLights />
+      </div>
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-8 md:gap-12 pb-10 border-b border-[#1a2333]/6">
           {/* Left Column: Brand */}
@@ -119,6 +124,7 @@ export default function Footer() {
         {/* Bottom subtle note */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#9ca3af] gap-3">
           <p>VERTEX LOOP PVT LTD — Technology, Growth & Learning</p>
+          <ChristmasFooterNote />
           <p>Chennai, Tamil Nadu, India</p>
         </div>
       </div>

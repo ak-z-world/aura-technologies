@@ -4,7 +4,6 @@ import { siteConfig } from '@/config/site'
 import JsonLd from '@/components/seo/JsonLd'
 import { Suspense } from 'react'
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics'
-import ScriptenLaunchModal from '@/components/modals/ScriptenLaunchModal'
 
 export const metadata: Metadata = {
   title: {
@@ -50,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Vertex Loop Pvt Ltd | Software, Marketing & Education',
     description:
-            'Vertex Loop Pvt Ltd develops software products, provides digital marketing services, and delivers practical technology education through CrackLeap.',
+      'Vertex Loop Pvt Ltd develops software products, provides digital marketing services, and delivers practical technology education through CrackLeap.',
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: 'en_IN',
@@ -70,8 +69,7 @@ export const metadata: Metadata = {
     title: 'Vertex Loop | Software, Marketing & Education',
     description:
       'Vertex Loop Pvt Ltd develops software products, provides digital marketing services, and delivers practical technology education through CrackLeap.',
-    creator: '@vertex_loop',
-    site: '@vertex_loop',
+    creator: '@LoopVertex99532',
     images: [siteConfig.ogImage],
   },
   robots: {
@@ -113,9 +111,9 @@ const organizationSchema = {
   url: siteConfig.url,
   logo: siteConfig.logo,
   image: siteConfig.ogImage,
-  slogan: 'Connecting the Peaks of Technology with Continuous Innovation',
-  description: siteConfig.fullDescription,
-  foundingDate: '2026-08-25',
+  foundingDate: siteConfig.foundingDate,
+  slogan: 'Building software, growing products, and developing capability.',
+  description: `${siteConfig.fullDescription} Vertex Loop Pvt Ltd is based in Chennai, India and delivers its services to clients and learners worldwide. It is not affiliated with Vertex Inc. or Vertex Customer Solutions.`,
   email: siteConfig.email,
   telephone: siteConfig.telephone,
   address: {
@@ -133,20 +131,16 @@ const organizationSchema = {
   },
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: '+91-94457-70160',
-    contactType: 'sales',
+    telephone: siteConfig.telephone,
+    contactType: 'Customer Service & Business Inquiries',
     email: siteConfig.email,
     areaServed: 'Worldwide',
     availableLanguage: ['English', 'Tamil', 'Hindi'],
   },
   sameAs: [
-    'https://www.linkedin.com/company/vertex-loop',
-    'https://www.linkedin.com/company/crack-leap',
-    'https://x.com/vertex_loop',
-    'https://www.instagram.com/vertex_loop',
-    'https://www.instagram.com/crackleapacademy',
-    'https://github.com/vertexloopindia',
-    'https://crackleap.vertexloop.in',
+    siteConfig.links.twitter,
+    siteConfig.links.linkedin,
+    siteConfig.links.github,
   ],
   knowsAbout: [
     'Computer Software',
@@ -202,6 +196,7 @@ const webSiteSchema = {
 }
 
 import ChatbotWidget from '@/components/chatbot/ChatbotWidget'
+import ScriptenLaunchPopup from '@/components/launch/ScriptenLaunchPopup'
 
 export default function RootLayout({
   children,
@@ -218,9 +213,9 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <GoogleAnalytics />
         </Suspense>
-        <ScriptenLaunchModal />
         {children}
         <ChatbotWidget />
+        <ScriptenLaunchPopup />
       </body>
     </html>
   )

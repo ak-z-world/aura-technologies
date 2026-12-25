@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import LottieRobot from './LottieRobot'
 import enLocale from '@/locales/en.json'
+import { SantaHat, useChristmasSeason } from '@/components/festive/ChristmasDecor'
 
 interface ChatbotTriggerProps {
   isOpen: boolean
@@ -11,6 +12,7 @@ interface ChatbotTriggerProps {
 
 export default function ChatbotTrigger({ isOpen, onClick }: ChatbotTriggerProps) {
   const [showSpeechBubble, setShowSpeechBubble] = useState(false)
+  const isChristmas = useChristmasSeason()
 
   useEffect(() => {
     if (isOpen) {
@@ -67,17 +69,38 @@ export default function ChatbotTrigger({ isOpen, onClick }: ChatbotTriggerProps)
         <button
           type="button"
           onClick={onClick}
-          className="relative group cursor-pointer focus:outline-none transition-transform duration-300 hover:scale-[1.08] active:scale-95 flex items-center justify-center"
+          className="relative group cursor-pointer focus:outline-none transition-transform duration-300 hover:scale-[1.06] active:scale-95 flex items-center justify-center"
           aria-label="Open chat with Kural"
           id="kural-chatbot-trigger"
         >
-          {/* Plain Lottie Robot Widget with medium sizing and NO round background */}
-          <div className="w-[70px] h-[78px] sm:w-[78px] sm:h-[88px] md:w-[84px] md:h-[94px] drop-shadow-[0_8px_20px_rgba(124,58,237,0.28)] flex items-center justify-center">
-            <LottieRobot width="100%" height="100%" />
-          </div>
+          {/* Seasonal forest-green circular badge matching Christmas theme */}
+          {isChristmas ? (
+            <div className="relative w-[62px] h-[62px] sm:w-[68px] sm:h-[68px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#1e6640_0%,#11402a_70%,#0b2b1c_100%)] border-2 border-white shadow-[0_10px_28px_rgba(12,51,31,0.35),0_2px_8px_rgba(0,0,0,0.12)] flex items-center justify-center overflow-visible">
+              <div className="w-[56px] h-[60px] sm:w-[62px] sm:h-[66px] translate-y-[2px] flex items-center justify-center">
+                <LottieRobot width="100%" height="100%" />
+              </div>
+            </div>
+          ) : (
+            <div className="w-[70px] h-[78px] sm:w-[78px] sm:h-[88px] md:w-[84px] md:h-[94px] drop-shadow-[0_8px_20px_rgba(124,58,237,0.28)] flex items-center justify-center">
+              <LottieRobot width="100%" height="100%" />
+            </div>
+          )}
 
-          {/* Green Online Dot (12px, #10B981, 2px white border, top-right near robot head, ping animation) */}
-          <div className="absolute top-0.5 right-1.5 sm:top-1 sm:right-2 w-3 h-3 z-10 pointer-events-none">
+          {/* Plush Christmas Santa hat on Kural (season only) */}
+          <SantaHat
+            className={
+              isChristmas
+                ? 'absolute -top-[14px] left-[2px] w-[42px] sm:w-[46px] rotate-[10deg] z-20'
+                : 'absolute -top-3 left-0 w-10 -rotate-[14deg] z-20'
+            }
+          />
+
+          {/* Green Online Dot */}
+          <div
+            className={`absolute w-3 h-3 z-10 pointer-events-none ${
+              isChristmas ? 'top-0 right-0' : 'top-0.5 right-1.5 sm:top-1 sm:right-2'
+            }`}
+          >
             <span className="absolute inset-0 rounded-full bg-[#10B981] opacity-75 animate-ping" />
             <span className="relative block w-3 h-3 rounded-full bg-[#10B981] border-2 border-white shadow-sm" />
           </div>
